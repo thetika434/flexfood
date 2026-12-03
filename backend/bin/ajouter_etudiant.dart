@@ -1,6 +1,7 @@
-/// Usage : dart run bin/ajouter_etudiant.dart <matricule> <prenom> <nom> <pin> [role]
+/// Usage : dart run bin/ajouter_etudiant.dart `<matricule> <prenom> <nom> <pin> [role]`
 /// Exemple étudiant  : dart run bin/ajouter_etudiant.dart 25-ESATIC0001 Kouame Ange 1234
 /// Exemple enseignant: dart run bin/ajouter_etudiant.dart ENS-2024-001 Jean Kouassi 0000 enseignant
+library;
 
 import 'dart:io';
 import 'package:bcrypt/bcrypt.dart';

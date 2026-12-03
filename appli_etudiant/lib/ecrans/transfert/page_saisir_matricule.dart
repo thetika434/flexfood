@@ -70,7 +70,7 @@ class _PageSaisirMatriculeEtat extends State<PageSaisirMatricule> {
             ),
           ),
         ),
-        title: Text('Saisir le matricule', style: StylesTexte.titrePetit),
+        title: const Text('Saisir le matricule', style: StylesTexte.titrePetit),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -80,9 +80,9 @@ class _PageSaisirMatriculeEtat extends State<PageSaisirMatricule> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: Dimensions.espaceM),
-              Text('Matricule du destinataire', style: StylesTexte.titreMoyen),
+              const Text('Matricule du destinataire', style: StylesTexte.titreMoyen),
               const SizedBox(height: Dimensions.espaceS),
-              Text(
+              const Text(
                 'Entrez le matricule ESATIC de la personne à qui vous souhaitez envoyer de l\'argent.',
                 style: StylesTexte.corpsSecondaire,
               ),

@@ -31,9 +31,9 @@ class PageChoisirRole extends StatelessWidget {
 
                 const SizedBox(height: Dimensions.espaceL),
 
-                Text('FlexFood', style: StylesTexte.titreMoyen),
+                const Text('FlexFood', style: StylesTexte.titreMoyen),
                 const SizedBox(height: Dimensions.espaceS),
-                Text(
+                const Text(
                   'Bienvenue à l\'ESATIC',
                   style: StylesTexte.corpsSecondaire,
                   textAlign: TextAlign.center,

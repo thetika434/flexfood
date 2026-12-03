@@ -58,7 +58,7 @@ class PageProfil extends StatelessWidget {
             ),
           ),
         ),
-        title: Text('Mon Profil', style: StylesTexte.titrePetit),
+        title: const Text('Mon Profil', style: StylesTexte.titrePetit),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -216,7 +216,7 @@ class _BoutonAction extends StatelessWidget {
             Text(label,
                 style: StylesTexte.corps.copyWith(color: couleur)),
             const Spacer(),
-            Icon(Icons.chevron_right,
+            const Icon(Icons.chevron_right,
                 color: Couleurs.texteSecondaire, size: 20),
           ],
         ),

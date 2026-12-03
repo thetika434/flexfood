@@ -128,7 +128,7 @@ class _PageMontantTransfertEtat extends State<PageMontantTransfert> {
             ],
 
             const SizedBox(height: Dimensions.espaceS),
-            Text('Multiple de 100 FCFA uniquement',
+            const Text('Multiple de 100 FCFA uniquement',
                 style: StylesTexte.corpsSecondaire),
 
             const Spacer(),

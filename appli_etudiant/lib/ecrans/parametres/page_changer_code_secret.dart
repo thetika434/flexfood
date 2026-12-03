@@ -206,14 +206,14 @@ class _PageChangerCodeSecretState extends State<PageChangerCodeSecret> {
                   color: Couleurs.surfaceContainer,
                   borderRadius: BorderRadius.circular(Dimensions.rayonChamp),
                 ),
-                child: Row(
+                child: const Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.info_outline,
+                    Icon(Icons.info_outline,
                         color: Couleurs.vertFonce, size: 20),
-                    const SizedBox(width: 12),
+                    SizedBox(width: 12),
                     Expanded(
-                      child: const Text(
+                      child: Text(
                         'Le code secret doit être composé uniquement de 4 chiffres',
                         style: StylesTexte.corpsSecondaire,
                       ),

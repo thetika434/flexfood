@@ -62,7 +62,7 @@ class _PageChoisirModeTransfertEtat extends State<PageChoisirModeTransfert> {
             ),
           ),
         ),
-        title: Text('Envoyer de l\'argent', style: StylesTexte.titrePetit),
+        title: const Text('Envoyer de l\'argent', style: StylesTexte.titrePetit),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -99,7 +99,7 @@ class _PageChoisirModeTransfertEtat extends State<PageChoisirModeTransfert> {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Favoris', style: StylesTexte.titrePetit),
+                      const Text('Favoris', style: StylesTexte.titrePetit),
                       const SizedBox(height: Dimensions.espaceS),
                       ...liste.map((f) => _LigneFavori(
                             favori: f,
