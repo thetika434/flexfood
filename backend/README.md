@@ -36,14 +36,17 @@ npm run dev                      # redémarre tout seul à chaque modification
 Hors production, des valeurs de développement sont utilisées (avec un avertissement).
 Quand `NODE_ENV=production` (c'est le cas dans l'image Docker), le serveur **refuse de démarrer** si un secret manque.
 
-## Déployer (Railway)
+## Déployer (n'importe quel hébergeur)
 
-1. Définir `DATABASE_URL`, `JWT_SECRET`, `ADMIN_LOGIN`, `ADMIN_PASSWORD` dans les variables du service.
-2. Déployer le dossier `backend/` (le `Dockerfile` est prêt).
+Le `Dockerfile` suffit : il tourne sur un VPS, Render, Fly.io, etc.
+
+1. Fournir une base PostgreSQL et définir `DATABASE_URL`, `JWT_SECRET`, `ADMIN_LOGIN`, `ADMIN_PASSWORD` dans l'environnement du conteneur.
+2. Construire et lancer l'image du dossier `backend/` (port interne 8080).
 3. Appliquer les migrations : `npx prisma migrate deploy` (une fois, et à chaque nouvelle migration).
    - Si la base existait déjà avant ces migrations, Prisma répond `P3005`. Marque d'abord la migration initiale comme déjà appliquée :
      `npx prisma migrate resolve --applied 20260509032231_init`, puis relance `migrate deploy`.
-4. Mettre l'adresse publique dans `appli_*/lib/config.dart`.
+4. Mettre HTTPS devant l'API (proxy inverse comme Caddy ou Nginx, ou celui de l'hébergeur).
+5. Lancer les applis avec l'adresse du serveur : `flutter run --dart-define=API_URL=https://ton-domaine`.
 
 ## Scripts d'administration
 
