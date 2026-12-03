@@ -1,35 +1,23 @@
-# ── Stage 1 : compilation Dart (Debian/glibc) ────────────────────────────────
-FROM dart:stable AS dart-builder
+FROM node:22-bookworm-slim
 
-WORKDIR /app
-
-COPY pubspec.yaml pubspec.lock ./
-RUN dart pub get --no-example
-
-COPY . .
-
-RUN dart compile exe bin/serveur.dart -o bin/serveur
-
-# ── Stage 2 : image finale Debian slim ───────────────────────────────────────
-FROM debian:bookworm-slim
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libssl3 \
-    libzstd1 \
-    ca-certificates \
+# openssl : requis par le moteur Prisma
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+ENV NODE_ENV=production
 
-COPY --from=dart-builder /app/bin/serveur ./serveur
-COPY engines/prisma-query-engine ./prisma/prisma-query-engine
+# Dépendances d'abord (meilleur cache Docker) ; le schéma est nécessaire à "prisma generate".
+COPY package.json package-lock.json ./
+COPY prisma ./prisma
+RUN npm ci && npx prisma generate
 
-RUN chmod +x ./serveur ./prisma/prisma-query-engine \
-    && ./prisma/prisma-query-engine --version
+COPY src ./src
+COPY scripts ./scripts
 
-ENV DATABASE_URL="postgresql://postgres:mMjWnhgByXaVizmYMeKqtobgVSwIajAQ@zephyr.proxy.rlwy.net:54918/railway"
-ENV PORT=8080
-
+USER node
 EXPOSE 8080
 
-CMD ["./serveur"]
+# Variables à définir sur l'hébergeur : DATABASE_URL, JWT_SECRET, ADMIN_LOGIN, ADMIN_PASSWORD.
+# Migrations : "npx prisma migrate deploy" (voir README).
+CMD ["node", "src/server.js"]
