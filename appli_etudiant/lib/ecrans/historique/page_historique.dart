@@ -87,7 +87,7 @@ class _PageHistoriqueEtat extends State<PageHistorique> {
             ),
           ),
         ),
-        title: Text('Historique', style: StylesTexte.titrePetit),
+        title: const Text('Historique', style: StylesTexte.titrePetit),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -102,7 +102,7 @@ class _PageHistoriqueEtat extends State<PageHistorique> {
                         size: 64,
                         color: Couleurs.texteSecondaire.withValues(alpha: 0.4)),
                     const SizedBox(height: Dimensions.espaceM),
-                    Text('Aucune transaction',
+                    const Text('Aucune transaction',
                         style: StylesTexte.corpsSecondaire),
                   ],
                 ),

@@ -104,7 +104,7 @@ class _PageConnexionEtat extends State<PageConnexion> {
 
                 const SizedBox(height: Dimensions.espaceL),
 
-                Text('FlexFood', style: StylesTexte.titreMoyen),
+                const Text('FlexFood', style: StylesTexte.titreMoyen),
                 const SizedBox(height: Dimensions.espaceS),
                 Text(
                   estEnseignant
@@ -161,7 +161,7 @@ class _PageConnexionEtat extends State<PageConnexion> {
 
                 const SizedBox(height: Dimensions.espaceM),
 
-                Text('Code secret oublié ?', style: StylesTexte.lien),
+                const Text('Code secret oublié ?', style: StylesTexte.lien),
               ],
             ),
           ),
