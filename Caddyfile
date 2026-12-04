@@ -1,0 +1,7 @@
+# Caddy obtient et renouvelle tout seul le certificat HTTPS (Let's Encrypt)
+# pour le domaine défini dans la variable DOMAIN.
+{$DOMAIN} {
+	encode gzip
+	# Transmet tout à l'API, WebSocket (/ws) compris.
+	reverse_proxy backend:8080
+}

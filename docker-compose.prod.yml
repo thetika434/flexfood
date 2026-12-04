@@ -1,0 +1,71 @@
+# Environnement de PRODUCTION : Caddy (HTTPS automatique) + API + PostgreSQL.
+#
+# Prérequis : un fichier ".env" à côté de ce fichier (voir .env.prod.example),
+# un nom de domaine qui pointe vers le serveur, ports 80 et 443 ouverts.
+#
+#   docker compose -f docker-compose.prod.yml up -d --build
+#
+# Seul Caddy est exposé sur Internet ; l'API et la base restent sur le réseau interne.
+x-logs: &logs
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  caddy:
+    image: caddy:2.8.4-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN manquant dans .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+    restart: unless-stopped
+    <<: *logs
+
+  backend:
+    build: ./backend
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      DATABASE_URL: postgresql://flexfood:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant}@db:5432/flexfood
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET manquant}
+      ADMIN_LOGIN: ${ADMIN_LOGIN:?ADMIN_LOGIN manquant}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD manquant}
+      TZ: Africa/Abidjan
+    # Applique les migrations en attente puis démarre l'API.
+    command: sh -c "npx prisma migrate deploy && node src/server.js"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    <<: *logs
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: flexfood
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant}
+      POSTGRES_DB: flexfood
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flexfood -d flexfood"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    <<: *logs
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
