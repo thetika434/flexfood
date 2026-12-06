@@ -10,7 +10,7 @@
 // (son code, son solde et son QR sont conservés).
 import 'dotenv/config';
 import { readFileSync } from 'node:fs';
-import { randomBytes } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 
@@ -62,7 +62,7 @@ for (const e of etudiants) {
       ...e,
       solde: 0,
       codeSecret,
-      codeQr: `FLEXFOOD-${e.matricule}-${randomBytes(4).toString('hex')}`,
+      codeQr: `FLEXFOOD-${e.matricule}-${randomUUID()}`, // suffixe UUID : format attendu par l'appli
     },
     update: { nom: e.nom, prenom: e.prenom },
   });

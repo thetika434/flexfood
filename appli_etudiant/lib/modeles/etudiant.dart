@@ -3,7 +3,7 @@ class Etudiant {
   final String nom;
   final String prenom;
   int solde;
-  final String codeQR;
+  String codeQR;
   final String role;
   bool premiereConnexion;
 

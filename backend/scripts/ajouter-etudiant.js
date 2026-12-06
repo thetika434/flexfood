@@ -2,6 +2,7 @@
 // Exemple : node scripts/ajouter-etudiant.js 25-ESATIC0001 Kouame Ange 1234
 // Si le matricule existe déjà : nom, prénom et code sont mis à jour (le solde est conservé).
 import 'dotenv/config';
+import { randomUUID } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
 
@@ -17,7 +18,7 @@ if (!['etudiant', 'enseignant'].includes(role)) {
 
 const prisma = new PrismaClient();
 const codeSecret = await bcrypt.hash(pin, 10);
-const codeQr = `FLEXFOOD-${matricule}-${Date.now()}`;
+const codeQr = `FLEXFOOD-${matricule}-${randomUUID()}`; // suffixe UUID : format attendu par l'appli
 
 await prisma.etudiant.upsert({
   where: { matricule },

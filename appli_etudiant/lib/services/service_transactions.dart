@@ -119,6 +119,9 @@ class ServiceTransactions {
       final etudiant = Session.etudiantConnecte;
       if (etudiant != null) {
         etudiant.solde = data['solde'] as int? ?? etudiant.solde;
+        // Le QR code peut changer côté serveur : on garde toujours le plus récent.
+        etudiant.codeQR = data['codeQr'] as String? ?? etudiant.codeQR;
+        await ServiceStockageLocal.sauvegarderEtudiantJson(jsonEncode(etudiant.toJson()));
       }
     }
   }

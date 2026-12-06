@@ -176,13 +176,19 @@ class _PageScannerQREtat extends State<PageScannerQR> {
     unawaited(_controleur.start());
   }
 
-  // Format QR : FLEXFOOD-<matricule>-<uuid-36chars>
-  // UUID = toujours 36 chars → on retire les 37 derniers (tiret + UUID)
+  // Format QR : FLEXFOOD-<matricule>-<suffixe>
+  // Le suffixe est un UUID (36 car., avec des tirets) ou un code court sans tiret.
+  // Le matricule contient lui-même un tiret (ex. 25-ESATIC0747AY).
+  static final _suffixeUuid = RegExp(
+      r'-[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');
+
   String? _extraireMatricule(String donneesQR) {
     if (!donneesQR.startsWith('FLEXFOOD-')) return null;
     final sansPrefix = donneesQR.substring('FLEXFOOD-'.length);
-    if (sansPrefix.length <= 37) return null;
-    return sansPrefix.substring(0, sansPrefix.length - 37);
+    final uuid = _suffixeUuid.firstMatch(sansPrefix);
+    final fin = uuid?.start ?? sansPrefix.lastIndexOf('-');
+    if (fin <= 0) return null;
+    return sansPrefix.substring(0, fin);
   }
 
   void _afficherMessage(String message) {
